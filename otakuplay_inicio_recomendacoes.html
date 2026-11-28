@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OtakuPlay — Histórias para viver</title>
+<style>
+:root{--bg:#090d18;--panel:#121a2b;--panel2:#19243a;--text:#f4f6ff;--muted:#aab5ca;--pink:#ff4f91;--purple:#8567ff;--line:#293550}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#25204a 0,transparent 34%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 18px;font-weight:700;color:white;background:linear-gradient(100deg,var(--pink),var(--purple))}
+button.secondary{background:#27334c;border:1px solid #405071}button:disabled{opacity:.55;cursor:not-allowed}
+.hidden{display:none!important}.wrap{max-width:1160px;margin:auto;padding:24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090d18eF;backdrop-filter:blur(12px);z-index:5}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--pink)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;padding:48px 0}
+.eyebrow{color:#ff8db7;text-transform:uppercase;font-weight:800;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.02;margin:12px 0 18px}.lead{color:var(--muted);font-size:18px;line-height:1.6;max-width:590px}
+.hero-art{min-height:290px;border-radius:24px;padding:25px;display:flex;align-items:end;background:linear-gradient(140deg,#5943a8,#e65b9d 55%,#f4a66d);position:relative;overflow:hidden}
+.hero-art:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 25%,#fff8 0 3px,transparent 4px),radial-gradient(circle at 70% 20%,#fff8 0 2px,transparent 3px);background-size:65px 65px}
+.people{display:flex;gap:12px;align-items:end;position:relative;width:100%;justify-content:center}
+.person{width:29%;height:190px;border-radius:80px 80px 18px 18px;background:linear-gradient(#ffd7c2 0 28%,#293b63 28%);box-shadow:0 12px 30px #17102b66;position:relative}
+.person:nth-child(2){height:225px;background:linear-gradient(#8d573e 0 28%,#222b45 28%)}
+.person:nth-child(3){height:175px;background:linear-gradient(#f3c59c 0 28%,#315c61 28%)}
+.person:before{content:"";position:absolute;width:72px;height:72px;border-radius:50%;background:#f4c7a8;top:-28px;left:50%;transform:translateX(-50%);box-shadow:inset 0 10px #30243b}
+.person:nth-child(2):before{background:#9c624b}.person:nth-child(3):before{background:#e5b38c}
+.screen{position:absolute;top:24px;left:50%;transform:translateX(-50%);width:46%;height:92px;border:7px solid #24233c;border-radius:12px;background:linear-gradient(135deg,#252f5b,#e65b9d);box-shadow:0 8px 30px #160f2b99}
+.auth{max-width:440px;margin:28px auto 70px;background:var(--panel);border:1px solid var(--line);padding:28px;border-radius:22px;box-shadow:0 20px 70px #0005}
+.auth h2{margin:0 0 8px}.auth p{color:var(--muted);line-height:1.5}.tabs{display:flex;gap:8px;margin:18px 0}.tabs button{flex:1}.tabs .active{background:linear-gradient(100deg,var(--pink),var(--purple))}
+input{width:100%;padding:14px;margin:7px 0 12px;background:#0c1322;border:1px solid #34415d;border-radius:10px;color:white}
+label{font-size:13px;color:#cbd3e4}.full{width:100%}.hint{font-size:12px;color:var(--muted)}
+.dashboard{padding:24px 0 60px}.welcome{padding:28px;border-radius:20px;background:linear-gradient(110deg,#30265e,#592d61);margin:12px 0 28px}
+.welcome h1{font-size:38px;margin:8px 0}.welcome p{color:#eee;max-width:650px;line-height:1.5}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.toolbar input{max-width:320px;margin:0}.toolbar button{padding:10px 14px}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 14px}.section-title h2{margin:0;font-size:24px}.section-title span{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.poster{height:170px;display:flex;align-items:end;padding:14px;font-size:28px;font-weight:900;letter-spacing:-1px;background:linear-gradient(145deg,#3d4d88,#a24f8c)}
+.card:nth-child(4n+2) .poster{background:linear-gradient(145deg,#275e65,#8f8ac7)}.card:nth-child(4n+3) .poster{background:linear-gradient(145deg,#9c583c,#e0a45e)}.card:nth-child(4n+4) .poster{background:linear-gradient(145deg,#39476c,#536c9c)}
+.info{padding:14px}.info h3{margin:0 0 7px;font-size:17px}.info p{color:var(--muted);font-size:13px;line-height:1.45;min-height:55px;margin:0 0 12px}.tag{font-size:11px;color:#ff9fc2;font-weight:800;text-transform:uppercase}
+.info button{width:100%;padding:10px}.player{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:20px;z-index:10}.playerbox{max-width:520px;width:100%;background:var(--panel);border:1px solid var(--line);padding:25px;border-radius:20px}.playerbox p{color:var(--muted);line-height:1.5}
+footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);padding:25px;font-size:12px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:28px 0}.grid{grid-template-columns:repeat(2,1fr)}.hero-art{min-height:240px}.person{height:145px}.person:nth-child(2){height:175px}}
+@media(max-width:480px){header{padding:14px}.wrap{padding:16px}.grid{grid-template-columns:1fr 1fr;gap:10px}.poster{height:125px;font-size:22px}.info{padding:10px}.info p{font-size:12px;min-height:68px}.logo{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="logo">Otaku<span>Play</span></div><div id="topActions"><button class="secondary" onclick="showAuth('login')">Acessar</button></div></header>
+<main id="landing" class="wrap">
+ <section class="hero">
+  <div><div class="eyebrow">O teu próximo episódio começa aqui</div>
+   <h1>Histórias que fazem sentir.</h1>
+   <p class="lead">Entra no mundo do entretenimento! Descobre filmes, doramas e animes cheios de aventura, emoção e diversão. Encontra uma nova história para amar e aproveita cada episódio no teu ritmo.</p>
+   <button onclick="showAuth('register')">Criar conta</button> <button class="secondary" onclick="showAuth('login')">Acessar</button>
+  </div>
+  <div class="hero-art" role="img" aria-label="Ilustração de três pessoas a assistir juntas, algumas sorrindo e outras concentradas"><div class="screen"></div><div class="people"><div class="person"></div><div class="person"></div><div class="person"></div></div></div>
+ </section>
+ <section class="auth" id="authBox">
+  <h2 id="authTitle">Cria a tua conta</h2><p id="authDesc">Regista-te para veres as recomendações do OtakuPlay.</p>
+  <div class="tabs"><button id="regTab" onclick="showAuth('register')">Criar conta</button><button class="secondary" id="logTab" onclick="showAuth('login')">Acessar</button></div>
+  <form id="authForm" onsubmit="submitAuth(event)">
+   <label>Nome de utilizador</label><input id="username" placeholder="O teu nome" autocomplete="username" required>
+   <div id="emailWrap"><label>Email</label><input id="email" type="email" placeholder="teu@email.com" autocomplete="email"></div>
+   <label>Palavra-passe</label><input id="password" type="password" minlength="6" placeholder="Mínimo 6 caracteres" autocomplete="current-password" required>
+   <button class="full" id="authSubmit" type="submit">Criar conta</button><p class="hint" id="authMsg" aria-live="polite">Demonstração: os dados ficam apenas neste navegador.</p>
+  </form>
+ </section>
+</main>
+<main id="dashboard" class="wrap dashboard hidden">
+ <div class="welcome"><div class="eyebrow">Bem-vindo ao OtakuPlay</div><h1>Olá, <span id="userLabel">fã</span>!</h1><p>Prepara as pipocas e escolhe a tua próxima aventura. Estas são algumas sugestões para começares.</p></div>
+ <div class="toolbar"><input id="search" placeholder="Pesquisar títulos..." oninput="renderCatalog()"><button class="secondary" onclick="filterCatalog('Todos')">Todos</button><button class="secondary" onclick="filterCatalog('Filme')">Filmes</button><button class="secondary" onclick="filterCatalog('Doramas')">Doramas</button><button class="secondary" onclick="filterCatalog('Anime')">Animes</button><button class="secondary" onclick="logout()">Sair</button></div>
+ <div class="section-title"><h2>Recomendações para começar</h2><span>Seleção de amostra</span></div>
+ <div id="catalog" class="grid"></div>
+</main>
+<div id="player" class="player hidden" onclick="closePlayer(event)"><div class="playerbox" onclick="event.stopPropagation()"><div class="eyebrow">OtakuPlay · pré-visualização</div><h2 id="playerTitle">Título</h2><p id="playerText">Este título está na seleção de amostra. Para reproduzir episódios completos, o administrador deve adicionar um vídeo autorizado/licenciado.</p><button onclick="closePlayer()">Fechar</button></div></div>
+<footer>OtakuPlay · Demonstração de interface. Para publicar vídeos, usa apenas conteúdos próprios ou com autorização/licença.</footer>
+<script>
+const titles=[
+ {name:"A Viagem de Chihiro",type:"Filme",emoji:"🌌",desc:"Uma aventura de fantasia sobre coragem, amizade e descoberta.",note:"Filme de animação"},
+ {name:"O Meu Vizinho Totoro",type:"Filme",emoji:"🌳",desc:"Uma história acolhedora sobre família, imaginação e natureza.",note:"Filme de animação"},
+ {name:"O Rapaz e a Garça",type:"Filme",emoji:"🪽",desc:"Uma viagem fantástica cheia de mistério e imaginação.",note:"Filme de animação"},
+ {name:"A Família Spy",type:"Anime",emoji:"🕵️",desc:"Uma família improvável vive missões divertidas e cheias de ação.",note:"Comédia e aventura"},
+ {name:"Haikyu!!",type:"Anime",emoji:"🏐",desc:"Amizade, trabalho em equipa e paixão pelo voleibol.",note:"Desporto"},
+ {name:"Doraemon",type:"Anime",emoji:"🤖",desc:"Um gato-robô e os seus amigos vivem aventuras divertidas.",note:"Comédia e família"},
+ {name:"Extraordinary Attorney Woo",type:"Doramas",emoji:"⚖️",desc:"Uma jovem advogada enfrenta desafios e resolve casos com inteligência.",note:"Drama e comédia"},
+ {name:"Racket Boys",type:"Doramas",emoji:"🏸",desc:"Jovens atletas aprendem sobre amizade, equipa e perseverança.",note:"Juventude e desporto"},
+ {name:"A Caminho do Céu",type:"Doramas",emoji:"📦",desc:"Uma história sensível sobre família, memória e relações humanas.",note:"Drama"},
+ {name:"O Jardim Secreto",type:"Filme",emoji:"🌷",desc:"Uma história de amizade e esperança num jardim especial.",note:"Família"},
+ {name:"Hilda",type:"Anime",emoji:"🦊",desc:"Uma jovem exploradora descobre criaturas e lugares extraordinários.",note:"Fantasia"},
+ {name:"Kipo e os Animonstros",type:"Anime",emoji:"🎨",desc:"Uma aventura colorida sobre coragem e cooperação.",note:"Aventura"}
+];
+let activeFilter="Todos";
+function showAuth(mode){
+ document.getElementById('authBox').scrollIntoView({behavior:'smooth',block:'center'});
+ const reg=mode==='register';document.getElementById('authTitle').textContent=reg?'Cria a tua conta':'Acessa a tua conta';
+ document.getElementById('authDesc').textContent=reg?'Regista-te para veres as recomendações do OtakuPlay.':'Entra para continuares a explorar.';
+ document.getElementById('emailWrap').classList.toggle('hidden',!reg);
+ document.getElementById('email').required=reg;document.getElementById('authSubmit').textContent=reg?'Criar conta':'Acessar';
+ document.getElementById('username').placeholder=reg?'O teu nome':'Nome de utilizador';
+ document.getElementById('regTab').className=reg?'':'secondary';document.getElementById('logTab').className=reg?'secondary':'';
+ document.getElementById('authForm').dataset.mode=mode;document.getElementById('authMsg').textContent='Demonstração: os dados ficam apenas neste navegador.';
+}
+function submitAuth(e){
+ e.preventDefault();const mode=document.getElementById('authForm').dataset.mode||'register';
+ const name=document.getElementById('username').value.trim(),pass=document.getElementById('password').value;
+ if(mode==='register'){
+  localStorage.setItem('otaku_demo_user',JSON.stringify({name,email:document.getElementById('email').value,pass}));
+ }else{
+  const saved=JSON.parse(localStorage.getItem('otaku_demo_user')||'null');
+  if(!saved||saved.name!==name||saved.pass!==pass){document.getElementById('authMsg').textContent='Conta não encontrada ou dados incorretos. Cria uma conta primeiro.';return;}
+ }
+ enterSite(name);
+}
+function enterSite(name){document.getElementById('landing').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');document.getElementById('topActions').innerHTML='<span class="hint">Sessão de demonstração</span>';document.getElementById('userLabel').textContent=name;renderCatalog();window.scrollTo(0,0)}
+function logout(){document.getElementById('dashboard').classList.add('hidden');document.getElementById('landing').classList.remove('hidden');document.getElementById('topActions').innerHTML='<button class="secondary" onclick="showAuth(\\'login\\')">Acessar</button>';window.scrollTo(0,0)}
+function filterCatalog(t){activeFilter=t;renderCatalog()}
+function renderCatalog(){
+ const q=(document.getElementById('search')?.value||'').toLowerCase();
+ const items=titles.filter(x=>(activeFilter==='Todos'||x.type===activeFilter)&&(x.name.toLowerCase().includes(q)||x.desc.toLowerCase().includes(q)));
+ document.getElementById('catalog').innerHTML=items.map((x,i)=>`<article class="card"><div class="poster"><span>${x.emoji} ${x.name}</span></div><div class="info"><div class="tag">${x.type} · ${x.note}</div><h3>${x.name}</h3><p>${x.desc}</p><button onclick="openPlayer('${x.name.replace(/'/g,"&#39;")}','${x.desc.replace(/'/g,"&#39;")}')">Assistir</button></div></article>`).join('')||'<p>Nenhum título encontrado.</p>';
+}
+function openPlayer(name,desc){document.getElementById('playerTitle').textContent=name;document.getElementById('playerText').textContent=desc+' Esta é uma recomendação de amostra; o vídeo completo só será reproduzido quando o administrador adicionar um ficheiro autorizado/licenciado.';document.getElementById('player').classList.remove('hidden')}
+function closePlayer(e){if(!e||e.target.id==='player')document.getElementById('player').classList.add('hidden')}
+showAuth('register');
+</script>
+</body></html>
